@@ -1,0 +1,27 @@
+<meta charset="UTF-8"><iframe id="desktop" src="/desktop?seconds=0"></iframe><iframe id="obs" src="/?source=all&seconds=0"></iframe><iframe id="settings" src="/settings"></iframe>
+<script>
+const doc=id=>document.getElementById(id).contentDocument;
+const get=(id,q)=>doc(id)?.querySelector(q);
+const sleep=n=>new Promise(r=>setTimeout(r,n));
+async function wait(fn){for(let i=0;i<200;i++){if(fn())return;await sleep(25)}throw Error('timeout '+fn)}
+async function test(){
+ await wait(()=>get('desktop','.msg') && get('obs','.msg'));
+ const a=get('desktop','.msg'),b=get('obs','.msg');
+ if(!a.querySelector('.translation').hidden || a.querySelector('.original').hidden)throw Error('late original');
+ await wait(()=>!a.querySelector('.translation').hidden);
+ if(!b.querySelector('.translation').hidden || !a.querySelector('.brand.youtube') || !a.classList.contains('highlight'))throw Error('view isolation');
+ a.dispatchEvent(new MouseEvent('contextmenu',{bubbles:true,cancelable:true}));
+ if(doc('desktop').querySelectorAll('#contextMenu button').length!==7)throw Error('menu');
+ const form=get('settings','form');
+ form.elements['obs-mode'].value='only';form.requestSubmit();
+ await wait(()=>!b.querySelector('.translation').hidden && b.querySelector('.original').hidden);
+ if(a.querySelector('.original').hidden)throw Error('desktop mode');
+ const settings=doc('settings');
+ settings.querySelector('#sample').value='Привет';settings.querySelector('#to').value='en';settings.querySelector('#reply').click();
+ await wait(()=>settings.querySelector('#result').textContent.includes('Спасибо'));
+ form.elements['enabled'].checked=false;form.requestSubmit();
+ await wait(()=>b.querySelector('.translation').hidden&&!b.querySelector('.original').hidden);
+ await fetch('/result',{method:'POST',body:'OK'});
+}
+test().catch(e=>fetch('/result',{method:'POST',body:e.message}));
+</script>

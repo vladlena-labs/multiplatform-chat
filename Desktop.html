@@ -1,0 +1,208 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MultiChat 3.0 — International Update</title><style>:root{--ink:#24354a;--cream:#f2f5fa;--cap:6;--unit:1px}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;background:transparent;overflow:hidden}
+body{font-family:"Trebuchet MS","Helvetica Neue",Arial,sans-serif;color:var(--ink);font-size:18px;-webkit-font-smoothing:antialiased}
+#feed{display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:13px;height:100%;width:100%;padding:14px 12px 12px;overflow:hidden}
+.msg{--tag:#e0ef9e;--paper:#fff8e6;--line:#d3cda8;position:relative;flex:none;width:fit-content;max-width:100%;min-width:min(130px,100%);padding-top:12px;filter:drop-shadow(0 2px 0 #15271de0) drop-shadow(0 2px 3px #15271d33);animation:arrive .24s ease-out both}
+.msg[data-role="mod"]{--tag:#bde5c2;--paper:#edf6df;--line:#accab2}
+.msg[data-role="vip"]{--tag:#e0cbf1;--paper:#f4eafa;--line:#cbb4d5}
+.msg[data-role="sub"]{--tag:#ffe69b;--paper:#fff1cd;--line:#e3c884}
+.msg[data-role="host"]{--tag:#ffda66;--paper:#263d30;--line:#50624f}
+.plate,.card{clip-path:polygon(0 8px,4px 8px,4px 4px,8px 4px,8px 0,calc(100% - 9px) 0,calc(100% - 9px) 3px,calc(100% - 4px) 3px,calc(100% - 4px) 7px,100% 7px,100% calc(100% - 8px),calc(100% - 4px) calc(100% - 8px),calc(100% - 4px) calc(100% - 4px),calc(100% - 9px) calc(100% - 4px),calc(100% - 9px) 100%,7px 100%,7px calc(100% - 3px),3px calc(100% - 3px),3px calc(100% - 7px),0 calc(100% - 7px))}
+.plate{background:#24354a;padding:2px}
+.card{background:var(--paper);padding:16px 20px 10px 14px;line-height:1.32;letter-spacing:.04px;font-weight:600;overflow-wrap:anywhere;white-space:pre-wrap;max-height:55vh;overflow:hidden}
+[data-role="host"] .card{color:#f2f5fa}
+.tab{position:absolute;top:0;left:10px;max-width:calc(100% - 22px);height:24px;padding:1px 7px 1px 5px;display:flex;align-items:center;gap:5px;border:1.5px solid var(--ink);border-radius:6px 6px 6px 2px;background:var(--tag);box-shadow:1px 1px 0 var(--ink);z-index:1}
+.nick{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px;line-height:1.2;font-weight:800;letter-spacing:.1px}
+.tab img{width:20px;height:16px;image-rendering:pixelated;object-fit:contain}
+.notch{position:absolute;right:10px;bottom:6px;width:5px;height:3px;background:var(--line);box-shadow:-6px 0 var(--line);pointer-events:none}
+.emote{height:1.5em;max-width:4em;vertical-align:-.32em;object-fit:contain}
+.measure{display:block;height:0;max-width:100%;overflow:hidden;visibility:hidden;padding-right:8px;font-size:14px;font-weight:800;white-space:nowrap}
+.msg.out{animation:leave .3s ease-in forwards}
+#state{position:absolute;bottom:12px;left:12px;background:#223a30;color:#fff5d4;font:600 13px/1.4 sans-serif;padding:6px 10px;border-radius:6px;border-left:4px solid #ffd766;max-width:calc(100% - 24px)}
+#state[hidden]{display:none}
+@keyframes arrive{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+@keyframes leave{to{opacity:0;transform:translateY(-3px)}}
+@media(prefers-reduced-motion:reduce){.msg,.msg.out{animation:none}}
+[data-role="host"] .tab::after,[data-role="mod"] .tab::after,[data-role="vip"] .tab::after{font:800 9px/11px Arial,sans-serif;letter-spacing:.65px;border-left:1px solid #819077;padding-left:5px}
+[data-role="host"] .tab::after{content:"ЭФИР"}
+[data-role="mod"] .tab::after{content:"МОД"}
+[data-role="vip"] .tab::after{content:"VIP"}
+[data-role="first"] .tab{background:#cbe89b}
+#feed,#rewards{position:absolute;width:min(390px,48vw);height:min(520px,92vh)}#rewards{height:auto;max-height:90vh;padding:12px}.reward{background:#fff2c7;border:3px solid #463741;border-left:8px solid #c998f7;border-radius:9px;padding:12px 16px;color:#24354a;overflow-wrap:anywhere;box-shadow:0 3px #26362d}.reward b{font-size:12px;color:#684082;letter-spacing:.1em}.reward strong{display:block;margin:5px 0;font-size:22px}.gif{display:block;max-width:100%;max-height:135px;object-fit:contain}body.top #feed{justify-content:flex-start}#state{z-index:2}.brand{display:inline-block;width:19px;height:17px;flex-shrink:0;background-size:contain;background-position:center;background-repeat:no-repeat}
+.brand.youtube{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 18'%3E%3Crect x='1' y='1' width='22' height='16' rx='5' fill='%23c82030'/%3E%3Cpath d='M10 5v8l7-4z' fill='white'/%3E%3C/svg%3E")}
+.brand.twitch{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%237041bc' d='M3 1h20v14l-6 6h-5l-4 3v-3H2V5z'/%3E%3Cpath fill='white' d='M6 4h14v10l-4 4h-5l-3 2v-2H6z'/%3E%3Cpath stroke='%237041bc' stroke-width='2' d='M11 7v6m5-6v6'/%3E%3C/svg%3E")}
+.msg.highlight .card{background:#ffdf72;color:#382744}.msg.highlight .plate{background:#795098;padding:4px}.highlightLabel{display:block;color:#533363;font-size:.73em;letter-spacing:.04em}
+body.broadcast #feed{width:100%;height:100%;inset:0!important}body.broadcast #rewards{width:100%;inset:0 0 auto!important;z-index:3}
+.translation{display:block;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.35}.translation small{font:600 .72em system-ui}.translation a{color:inherit}.original[hidden],.translation[hidden]{display:none}
+[data-role=host] .translation{background:#fff5da;border-radius:4px;padding:3px}
+#contextMenu{position:fixed;z-index:90;background:#fff8df;border:2px solid #364637;border-radius:8px;display:grid;max-width:95vw;padding:4px}#contextMenu button{border:0;background:transparent;text-align:left;padding:5px;color:#213b2d}#contextMenu button:hover{background:#ffdf72}
+.splash{position:absolute;z-index:5;right:10px;bottom:15px;background:#fff2be;color:#28392e;border:2px solid #385643;border-radius:12px;padding:12px;font:14px system-ui}.splash strong{font-size:20px}.splash a{margin-right:12px;color:#36543c}body.windows{background:#ff00ff}body.windows #feed{width:100%;height:100%;inset:0!important}body.windows #rewards{z-index:4;width:100%;inset:0 0 auto!important}
+</style><body><aside id="rewards"></aside><main id="feed" aria-label="Multiplatform Chat"></main><aside id="state" role="status" hidden></aside><script src="/intl.js"></script><script>(()=>{
+const demo=false;
+const icons={"viewer": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAJCAYAAAA7KqwyAAAAyUlEQVR4nI2SsQqDMBCG/0jfIODi5OQWHKSTr6DQwd0HcdT3EBydqoMgHR0dxMlAoU8gPkI65UiltX7Tcffn8t8lDAZe6Csdy2FiZ2skkFuh5Fao+nlT5oGj2mXfKI5qAEBeushSKB2beRNL39C0CSWXvoLgAZo2QdMmEDzA0lcAAMED5KVLI7FvDc4QRzXkMDHLC32Vly7szoHdOZjX8UOkrQPAvI6k0y5oB4/rnSxq9q4ED0inoRH2y/lHlr4gh4n9fOsjzH/wBtSvYaePkXKQAAAAAElFTkSuQmCC", "host": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA8AAAAICAYAAAAm06XyAAAAdUlEQVR4nGNggAJ1G4P/DEQADHXqNgb//3+7/B9dAhsfWR0TXOb+ZAwDb8w0w7QJSR0LsviNmWYMGukM/2FsXGJYNWNTgEsM7uybRy4waqSfwpB8e+IFhphG+imGm0cuMGLYjE0xNjEYYETmEBNdMFsZGBgYAEyPOrii88qyAAAAAElFTkSuQmCC", "mod": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA8AAAAJCAYAAADtj3ZXAAAAoElEQVR4nGNkQAPqNgb/0cVg4OaRC4zIfDgHpsm/MhmXXoaN7XNRDGFBlvSvTGbodHRguPVzEwMDAwODGrsfw62fm+A0Q2Uy3AAMzQwMDAzl+w8wMDDwQXkQdqcjA8PcY3zoShmYsDmv09EBKxsdoASAuo3Bf5ifYZogLoGAje1zUQINRTO6AcgAXSNWzTADGBggAYgewkQDfHHOwMDAAADUWjku6U/8yAAAAABJRU5ErkJggg==", "vip": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA8AAAAJCAYAAADtj3ZXAAAAeklEQVR4nGNkQAPqNgb/0cVg4OaRC4y45BjUbQz+//92+f/08g0Y9PTyDf/RDWZC1nhj12KGGY13GTLqlVFoGCiwbkBxGROySTCF6DQuANd888gFxglHG/AqnnC0AcXfKDbjMwBdI4ZmXAZg04gXqNsYYA1hkgzAJw8AwFxS2nJNRyoAAAAASUVORK5CYII=", "sub": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA4AAAAJCAYAAAACTR1pAAAAcElEQVR4nI2RMRIAERAEx31mhSLRvue8yX9EIslV8Zq9iOIOZSJ2pndUASYiNkJsZOZVXSsje4sd/AOJjWRvd2UAAFXDfVMv7eJwLyGpBp40aRcbNDy1hKS+21fQAM7CRyI2Is8t/VfUc50vwZU5816NWDauG8afKAAAAABJRU5ErkJggg==", "first": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA4AAAAJCAYAAAACTR1pAAAAb0lEQVR4nGNkwAHUbQz+I/NvHrnAiMxnQleMrKFlgSJDywJFrAazIGuCKapJYIBrrkm4j1UjivXImpE1ojsTxUaYP5Btw+VMBgY0P8I0Y7MBr43oIYkujmwgI7Lkps2heG3x810N14wROPg0ItsIAHvUMiypYpcYAAAAAElFTkSuQmCC"};
+const CHANNEL='__GUEST_CHANNEL__';
+const feed=document.getElementById('feed'),state=document.getElementById('state');
+const q=new URLSearchParams(location.search);
+function setting(key, fallback, min, max) {
+  const value=q.get(key); return value!==null && /^\d+$/.test(value) ? Math.min(max,Math.max(min,Number(value))) : fallback;
+}
+const lifetime=setting('seconds',35,0,300), limit=setting('limit',4,1,10);
+document.body.style.fontSize=setting('font',19,13,34)+'px';
+const seen=new Set(),timers=new WeakMap();
+function element(tag,cl,content){const el=document.createElement(tag);el.className=cl;if(content!=null)el.textContent=content;return el}
+function removeCard(el){clearTimeout(timers.get(el));el.remove()}
+function purge(test){Array.from(feed.children).filter(test).forEach(removeCard)}
+function fit(){while(feed.children.length>1 && (feed.children.length>limit || feed.scrollHeight>feed.clientHeight+1)) removeCard(feed.firstElementChild)}
+window.fitChat=fit;new ResizeObserver(fit).observe(feed);
+function showStatus(msg){state.textContent=msg;state.hidden=!msg}
+function getRole(badges, first) {
+ const types=new Set(badges.split(',').map(b=>b.split('/')[0]));
+ for (const [k,r] of [['broadcaster','host'],['moderator','mod'],['vip','vip'],['subscriber','sub'],['founder','sub']]) if(types.has(k))return r;
+ return first?'first':'viewer';
+}
+const roles={host:'Стример',mod:'Модератор',vip:'VIP',sub:'Подписчик',first:'Первое сообщение',viewer:'Зритель'};
+function renderText(node,text,spans) {
+ const chars=Array.from(text);let index=0;
+ for(const s of spans.slice().sort((a,b)=>a.start-b.start)){
+  if(!Number.isInteger(s.start)||!Number.isInteger(s.end)||s.start<index||s.end<s.start||s.end>=chars.length||!/^https:\/\//.test(s.url))continue;
+  node.append(chars.slice(index,s.start).join(''));
+  const img=element('img',s.gif?'gif':'emote');img.alt=chars.slice(s.start,s.end+1).join('');
+  img.onload=fit;img.onerror=()=>img.replaceWith(document.createTextNode(img.alt));img.src=s.url;
+  node.append(img);index=s.end+1;
+ }
+ node.append(chars.slice(index).join(''));
+}
+function addChat({id='',user='',login='',name,text='',badges='',first=false,emotes=[],platform='twitch',highlight=false,system=false,mentions=[],color=""}){
+ if(!text.trim()||!name||id && seen.has(id))return;
+ if(id){seen.add(id);if(seen.size>500)seen.delete(seen.values().next().value)}
+ if(guestMode && platform==='twitch'){
+   for(const m of text.matchAll(/\S+/gu)){
+     const start=Array.from(text.slice(0,m.index)).length,end=start+Array.from(m[0]).length-1;
+     if(guestEmotes[m[0]] && !emotes.some(s=>s.start<=end && s.end>=start))emotes.push({start,end,url:guestEmotes[m[0]]})
+   }
+ }
+ const role=getRole(badges,first),msg=element('article','msg'),plate=element('div','plate'),card=element('div','card');
+ msg.dataset.platform=platform;msg.dataset.role=role;msg.classList.toggle("highlight",highlight);msg.dataset.id=id;msg.dataset.user=user;msg.dataset.login=login.toLowerCase();
+ const tab=element('div','tab'),icon=element('img','');icon.alt=roles[role];icon.title=roles[role];icon.src=icons[role];const brand=element('span','brand '+platform);brand.title=brand.ariaLabel=platform==='youtube'?'YouTube':'Twitch';tab.append(brand,icon,element('span','nick',name));
+ const measure=element('span','measure','□□□□□□'+name+(['host','mod','vip'].includes(role)?'□□□□':''));measure.setAttribute('aria-hidden','true');card.append(measure);
+ if(highlight)card.append(element('b','highlightLabel','✦ Выделенное сообщение'));
+ const original=element('span','original');renderText(original,text,emotes);card.append(original);
+ if(/^#[a-f0-9]{6}$/i.test(color))tab.querySelector('.nick').style.color=color;plate.append(card);msg.append(plate,tab,element('i','notch'));feed.append(msg);fit(); international.attach(msg,card,original,{text,platform,user,login:login||name,name,highlight,emotes:emotes.concat(mentions),system});
+ if(lifetime && !demo)timers.set(msg,setTimeout(()=>{msg.classList.add('out');timers.set(msg,setTimeout(()=>removeCard(msg),300))},lifetime*1000));
+}
+function decodeTag(s){const symbols={'s':' ',':':';',r:'\r',n:'\n','\\':'\\'};return s.replace(/\\(.)/g,(_,x)=>symbols[x]??x)}
+function parse(raw){
+ const m=raw.match(/^(?:@([^ ]+) )?(?::([^ ]+) )?([A-Za-z0-9]+)(?: ([^:]*?))?(?: ?:(.*))?$/);
+ if(!m)return null;
+ const tags=Object.create(null);
+ for(const pair of (m[1]||'').split(';')){const i=pair.indexOf('=');if(i>0)tags[pair.slice(0,i)]=decodeTag(pair.slice(i+1))}
+ return {tags,prefix:m[2]||'',cmd:m[3],args:(m[4]||'').trim().split(/ +/),text:m[5]||''};
+}
+function spansFromIRC(tag=''){
+ const out=[];for(const group of tag.split('/')){
+  const i=group.indexOf(':');if(i<1)continue;const id=group.slice(0,i);
+  for(const pair of group.slice(i+1).split(',')){
+   const m=pair.match(/^(\d+)-(\d+)$/);if(m)out.push({start:+m[1],end:+m[2],url:'https://static-cdn.jtvnw.net/emoticons/v2/'+encodeURIComponent(id)+'/default/dark/2.0'});
+  }
+ }return out;
+}
+let socket, retry, watchdog, probe, statusTimer, backoff=1000, quit=false;
+function connect() {
+ if(quit)return;
+ const nick='justinfan'+String(100000+Math.floor(Math.random()*89999999));
+ let ws;
+ try{ws=new WebSocket('wss://irc-ws.chat.twitch.tv:443')}catch{schedule();return}
+ socket=ws;
+ let joined=false;
+ const arm=(ms)=>{clearTimeout(watchdog);watchdog=setTimeout(()=>{if(ws.readyState<=1)ws.close()},ms)};
+ arm(18000);
+ ws.onopen=()=>{ws.send('CAP REQ :twitch.tv/tags twitch.tv/commands twitch.tv/membership\r\n');ws.send('NICK '+nick+'\r\n')};
+ function ready(){if(joined)return;joined=true;backoff=1000;clearTimeout(statusTimer);showStatus('Чат подключён · Twitch');statusTimer=setTimeout(()=>showStatus(''),2800);}
+ ws.onmessage=({data})=>{
+  if(ws!==socket)return;
+  arm(joined?120000:18000);
+  for(const raw of String(data).split(/\r?\n/)){
+   if(!raw)continue;
+   const m=parse(raw);if(!m)continue;const t=m.tags;const room=m.args[0];
+   if(m.cmd==='PING'){ws.send('PONG :'+(m.text||room||'tmi.twitch.tv')+'\r\n');continue}
+   if(m.cmd==='001'){ws.send('JOIN #'+CHANNEL+'\r\n');continue}
+   if(m.cmd==='RECONNECT'){ws.close();return}
+   if(m.cmd==='NOTICE' && !joined && /failed|invalid|unsuccessful|not permitted|suspended/i.test(m.text)){ws.close();return}
+   if((m.cmd==='JOIN' && room==='#'+CHANNEL && m.prefix.split('!')[0]===nick)||(m.cmd==='366' && m.args.includes('#'+CHANNEL))||(m.cmd==='ROOMSTATE' && room==='#'+CHANNEL))ready();
+   if(room!=='#'+CHANNEL)continue;
+   if(m.cmd==='PRIVMSG'){
+    ready();const login=m.prefix.split('!')[0];
+    if(t['custom-reward-id'])showReward({user_name:t['display-name']||login,user_input:m.text,reward:{title:'Награда за крошки'}});
+    addChat({highlight:t['msg-id']==='highlighted-message',id:t.id,user:t['user-id'],login,name:t['display-name']||login,text:m.text.replace(/^\x01ACTION (.*)\x01$/,'$1'),badges:t.badges||'',first:t['first-msg']==='1',emotes:spansFromIRC(t.emotes)});
+   }else if(m.cmd==='CLEARMSG' && t['target-msg-id'])purge(el=>el.dataset.platform==='twitch' && el.dataset.id===t['target-msg-id']);
+   else if(m.cmd==='CLEARCHAT'){
+    if(t['target-user-id'])purge(el=>el.dataset.platform==='twitch' && el.dataset.user===t['target-user-id']);
+    else if(m.text)purge(el=>el.dataset.platform==='twitch' && el.dataset.login===m.text.toLowerCase());
+    else purge(el=>el.dataset.platform==='twitch');
+   }
+  }
+ };
+ probe=setInterval(()=>{if(joined&&ws.readyState===1)ws.send('PING :multichat-check\r\n')},50000);
+ ws.onerror=()=>ws.close();
+ ws.onclose=()=>{if(ws!==socket)return;clearTimeout(watchdog);clearInterval(probe);clearTimeout(statusTimer);purge(el=>el.dataset.platform==='twitch');if(!quit)schedule()};
+}
+function schedule(){
+ clearTimeout(retry);showStatus('Чат Twitch · переподключение…');
+ retry=setTimeout(connect,backoff+Math.random()*500);backoff=Math.min(30000,backoff*2);
+}
+function stop(){quit=true;clearTimeout(retry);clearTimeout(watchdog);clearTimeout(statusTimer);clearInterval(probe);if(socket)socket.close()}
+window.addEventListener('pagehide',stop);
+window.addEventListener('pageshow',e=>{if(e.persisted && guestMode && source!=='youtube' && !q.has('demo')){quit=false;connect()}});
+
+window.layout=(corner,sound)=>{
+ window.soundOn=sound;const right=corner%2===1,top=corner<2;
+ document.body.classList.toggle('top',top);
+ for(const [el,r] of [[feed,right],[document.querySelector('#rewards'),!right]]){
+ Object.assign(el.style,{left:r?'auto':'4px',right:r?'4px':'auto',top:top?'4px':'auto',bottom:top?'auto':'4px'})
+ }
+};layout(window.initialCorner??3,window.initialSound??true);
+function showReward(e){
+   const item=document.createElement('article');item.className='reward';
+   const tag=document.createElement('b');tag.textContent='✦ ВЫКУП НАГРАДЫ';const title=document.createElement('strong');title.textContent=e.reward.title;
+   const detail=document.createElement('div');detail.textContent=e.user_name+(e.reward.cost==null?'':' · '+e.reward.cost+' крошек');
+   item.append(tag,title,detail);
+   if(e.user_input){const original=element('span','original',e.user_input);item.append(original);international.attach(item,item,original,{text:e.user_input,reward:true,platform:'twitch',user:e.user,login:e.login||e.user_name,name:e.user_name})}
+   queue.push(item);nextReward()
+}
+const queue=[];let busy=false;
+function nextReward(){if(busy||!queue.length)return;busy=true;const node=queue.shift();document.querySelector('#rewards').append(node);if(window.soundOn)window.webkit?.messageHandlers?.multichatSound?.postMessage('reward');setTimeout(()=>{node.remove();busy=false;nextReward()},10000)}
+
+const guestMode=/*GUEST*/false;
+let guestEmotes={};if(guestMode){const loadEmotes=()=>fetch('/guest-emotes').then(r=>r.json()).then(v=>guestEmotes=v).catch(()=>{});loadEmotes();setTimeout(loadEmotes,20000)}
+const desktop=location.pathname==='/desktop';
+document.body.classList.toggle('broadcast',!desktop);
+if(desktop && q.has('windows')){
+ document.title='MultiChat International Overlay';document.body.classList.add('windows');
+}
+if(desktop){
+ const splash=element('aside','splash');
+ splash.append(element('strong','','🌐 MultiChat 3.0'),element('div','','International Update · Multiplatform Chat'));
+
+ document.body.append(splash);setTimeout(()=>splash.remove(),3500)
+}
+const source=q.get('source') || (desktop?'all':'twitch');
+function receive({platform,kind,data}){
+ if(kind==='preferences'){international.reload();return}
+ if(source!=='all' && platform!==source)return;
+ if(kind==='chat')addChat({...data,platform});
+ if(kind==='reward')showReward(data);
+ if(kind==='clear')purge(el=>el.dataset.platform===platform && (!data.id||el.dataset.id===data.id) && (!data.user||el.dataset.user===data.user));
+}
+if(q.has('demo')){
+ for(const [platform,name,text,highlight] of [['twitch','Viewer One','Привет всем!',false],['youtube','Viewer Two','Я смотрю с YouTube 💚',false],['twitch','Viewer One','Отличная трансляция!',true]])
+ receive({platform,kind:'chat',data:{name,text,highlight}});
+ receive({platform:'twitch',kind:'reward',data:{user_name:'Viewer One',reward:{title:'Demo reward',cost:300}}});
+}else{
+ if(guestMode && source!=='youtube')connect();
+ const events=new EventSource('/events');
+ events.onmessage=e=>receive(JSON.parse(e.data));
+ events.onerror=()=>{if(desktop)showStatus('Нет связи с программой чата…')};
+ events.onopen=()=>showStatus('');
+}
+})()</script></body></html>
